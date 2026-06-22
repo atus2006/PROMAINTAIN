@@ -1,0 +1,70 @@
+@model IEnumerable<Asset>
+
+<header class="page-title">
+    <div>
+        <h2>Asset Intelligence</h2>
+        <p>Search, filter, inspect health, and open full asset profiles.</p>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a class="button" asp-action="Create">Add Asset</a>
+    }
+</header>
+
+<form method="get" class="filter-bar">
+    <input name="query" value="@ViewBag.Query" placeholder="Search by ID, name, category, or department" />
+    <select name="status"><option>All Statuses</option><option>Active</option><option>Under Maintenance</option><option>Faulty</option></select>
+    <select name="category"><option>All Categories</option><option>Servers</option><option>Network</option><option>Printers</option><option>Power</option></select>
+    <button type="submit">Search</button>
+</form>
+
+@if (!Model.Any())
+{
+    @await Html.PartialAsync("_EmptyState", Tuple.Create("No assets found", "Add assets or adjust the search filters to rebuild the inventory view.", User.IsInRole("Admin") ? Url.Action("Create", "Assets") : ""))
+}
+else
+{
+    <section class="grid-three" style="margin-bottom:18px">
+        @foreach (var asset in Model.Take(3))
+        {
+            <article class="asset-card">
+                <span class="status-badge status-@asset.Status.ToString().ToLower()">@asset.Status</span>
+                <h3>@asset.Name</h3>
+                <p>@asset.AssetCode · @asset.Category · @asset.Department</p>
+                <div class="bar-track"><div class="bar-fill" style="width:@(asset.Status == AssetStatus.Faulty ? 35 : asset.Status == AssetStatus.UnderMaintenance ? 68 : 94)%"></div></div>
+            </article>
+        }
+    </section>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Asset ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Department / Location</th>
+                <th>IP Address</th>
+                <th>Warranty</th>
+                <th>Health</th>
+                <th>QR</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var asset in Model)
+        {
+            <tr>
+                <td><strong>@asset.AssetCode</strong></td>
+                <td>@asset.Name</td>
+                <td>@asset.Category</td>
+                <td>@asset.Department / @asset.Location</td>
+                <td>@asset.IpAddress</td>
+                <td>@asset.WarrantyExpiry.ToString("dd MMM yyyy")</td>
+                <td><span class="status-badge status-@asset.Status.ToString().ToLower()">@asset.Status</span></td>
+                <td><span class="nav-icon">QR</span></td>
+                <td><a asp-action="Details" asp-route-id="@asset.Id">Profile</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

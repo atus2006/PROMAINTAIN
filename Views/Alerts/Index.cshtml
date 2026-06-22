@@ -1,0 +1,31 @@
+@model IEnumerable<Notification>
+
+<header class="page-title">
+    <div>
+        <h2>Notification Center</h2>
+        <p>New task notifications, due-soon warnings, overdue alerts, and warranty events.</p>
+    </div>
+</header>
+
+@if (!Model.Any())
+{
+    @await Html.PartialAsync("_EmptyState", Tuple.Create("No notifications", "Everything is clear. New maintenance and warranty alerts will appear here.", ""))
+}
+else
+{
+    <section class="timeline">
+        @foreach (var alert in Model)
+        {
+            var priority = alert.Type == "Overdue" ? "status-overdue" : alert.Type == "Warranty" ? "status-undermaintenance" : "status-assigned";
+            <article class="timeline-item notification-item">
+                <span class="timeline-dot"></span>
+                <div>
+                    <span class="status-badge @priority">@alert.Type</span>
+                    <h3>@alert.Title</h3>
+                    <p>@alert.Message</p>
+                    <small>@alert.CreatedAt.ToString("dd MMM yyyy HH:mm") · Unread</small>
+                </div>
+            </article>
+        }
+    </section>
+}

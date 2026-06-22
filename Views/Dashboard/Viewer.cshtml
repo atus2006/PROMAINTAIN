@@ -1,0 +1,43 @@
+@model RoleDashboardViewModel
+
+<header class="page-title">
+    <div>
+        <h2>Viewer Portal</h2>
+        <p>Read-only infrastructure visibility, service history, and reports.</p>
+    </div>
+</header>
+
+<section class="cards">
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Total Assets", Model.Summary.TotalAssets.ToString(), "Read-only inventory", "trend-neutral"))
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Active Assets", Math.Max(0, Model.Summary.TotalAssets - Model.Summary.FaultyAssets).ToString(), "Operational view", "trend-up"))
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Maintenance Records", Model.Tasks.Count().ToString(), "History available", "trend-neutral"))
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Reports", "3", "Executive reports", "trend-up"))
+</section>
+
+<section class="dashboard-grid">
+    <div class="panel">
+        <h3>Asset Overview</h3>
+        <table>
+            <thead><tr><th>Asset</th><th>Category</th><th>Department</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var asset in Model.Assets.Take(8))
+            {
+                <tr>
+                    <td>@asset.Name</td>
+                    <td>@asset.Category</td>
+                    <td>@asset.Department</td>
+                    <td><span class="status-badge status-@asset.Status.ToString().ToLower()">@asset.Status</span></td>
+                    <td><a asp-controller="Assets" asp-action="Details" asp-route-id="@asset.Id">View</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <div class="panel">
+        <h3>Read-Only Reports</h3>
+        <div class="grid-two">
+            <a class="glass-card" asp-controller="Reports" asp-action="Index"><strong>Maintenance Summary</strong><p>Monthly performance and overdue work.</p></a>
+            <a class="glass-card" asp-controller="History" asp-action="Index"><strong>Maintenance History</strong><p>Completed inspections and remarks.</p></a>
+        </div>
+    </div>
+</section>

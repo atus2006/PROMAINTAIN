@@ -1,0 +1,38 @@
+@model IEnumerable<MaintenanceTask>
+
+@if (Model == null || !Model.Any())
+{
+    @await Html.PartialAsync("_EmptyState", Tuple.Create("No tasks available", "There are no maintenance tasks matching this view.", ""))
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Asset</th>
+                <th>Technician</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Progress</th>
+                <th>Remarks</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var task in Model)
+        {
+            var statusClass = "status-" + task.Status.ToString().ToLower();
+            var progress = task.Status == MaintenanceTaskStatus.Completed ? 100 : task.Status == MaintenanceTaskStatus.InProgress ? 65 : task.Status == MaintenanceTaskStatus.Overdue ? 25 : 45;
+            <tr>
+                <td><strong>@task.Asset.Name</strong><br /><small>@task.Asset.AssetCode</small></td>
+                <td><span class="avatar">@task.Technician.Name.Substring(0, 1).ToUpper()</span> @task.Technician.Name</td>
+                <td>@task.DueDate.ToString("dd MMM yyyy")</td>
+                <td><span class="status-badge @statusClass">@task.Status</span></td>
+                <td><div class="bar-track"><div class="bar-fill" style="width:@progress%"></div></div></td>
+                <td>@task.Remarks</td>
+                <td><a asp-controller="ActionItems" asp-action="Details" asp-route-id="@task.Id">Open</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

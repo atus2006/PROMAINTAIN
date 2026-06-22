@@ -1,0 +1,24 @@
+@model Asset
+
+<header class="page-title">
+    <div>
+        <h2>Asset Registration</h2>
+        <p>Create a controlled inventory record for enterprise maintenance tracking.</p>
+    </div>
+</header>
+
+<form asp-action="Save" method="post" class="form-grid">
+    <input asp-for="Id" type="hidden" />
+    <label>Asset ID <input asp-for="AssetCode" /></label>
+    <label>Asset Name <input asp-for="Name" /></label>
+    <label>Category <input asp-for="Category" /></label>
+    <label>Serial Number <input asp-for="SerialNumber" /></label>
+    <label>IP Address <input asp-for="IpAddress" /></label>
+    <label>Status <select asp-for="Status" asp-items="Html.GetEnumSelectList<AssetStatus>()"></select></label>
+    <label>Department <input asp-for="Department" /></label>
+    <label>Location <input asp-for="Location" /></label>
+    <label>Purchase Date <input asp-for="PurchaseDate" type="date" /></label>
+    <label>Warranty Expiry <input asp-for="WarrantyExpiry" type="date" /></label>
+    <label class="wide">QR Code Placeholder <input asp-for="QrCode" placeholder="Auto-generated when left empty" /></label>
+    <button type="submit">Save Asset</button>
+</form>

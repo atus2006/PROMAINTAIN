@@ -1,0 +1,109 @@
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.csprojAssemblyReference.cache
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.csproj.CoreCompileInputs.cache
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.RazorAssemblyInfo.cache
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.RazorAssemblyInfo.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.AssemblyInfoInputs.cache
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.AssemblyInfo.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.TagHelpers.input.cache
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.TagHelpers.output.cache
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.RazorCoreGenerate.cache
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Account\AccessDenied.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Account\Login.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\ActionItems\Details.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\ActionItems\Index.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Alerts\Index.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Assets\Details.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Assets\Form.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Assets\Index.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Dashboard\Admin.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Dashboard\Technician.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Dashboard\Viewer.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\History\Index.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Maintenance\Create.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Maintenance\Index.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Preferences\Index.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Reports\Index.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Shared\Error.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Shared\Error404.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Shared\Error500.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_DashboardBars.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_EmptyState.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_KpiCard.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_Layout.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_Sidebar.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_TaskTable.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_TopNav.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\TeamAccess\Index.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\_ViewImports.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\Razor\Views\_ViewStart.g.cshtml.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.RazorTargetAssemblyInfo.cache
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.RazorTargetAssemblyInfo.cs
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.dll
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.pdb
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\bin\Debug\netcoreapp2.1\ProMaintain.deps.json
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\bin\Debug\netcoreapp2.1\ProMaintain.runtimeconfig.json
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\bin\Debug\netcoreapp2.1\ProMaintain.runtimeconfig.dev.json
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\bin\Debug\netcoreapp2.1\ProMaintain.dll
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\bin\Debug\netcoreapp2.1\ProMaintain.pdb
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\bin\Debug\netcoreapp2.1\ProMaintain.Views.dll
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\bin\Debug\netcoreapp2.1\ProMaintain.Views.pdb
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.Views.pdb
+C:\IT preventive Mainenance Shedular\PROMAINTAIN_3D_UPGRADED_2_1_256_\promaintain_upgraded\obj\Debug\netcoreapp2.1\ProMaintain.csproj.CopyComplete
+D:\Ayush kumar ranjan\PROMAINTAIN\bin\Debug\netcoreapp2.1\ProMaintain.deps.json
+D:\Ayush kumar ranjan\PROMAINTAIN\bin\Debug\netcoreapp2.1\ProMaintain.runtimeconfig.json
+D:\Ayush kumar ranjan\PROMAINTAIN\bin\Debug\netcoreapp2.1\ProMaintain.runtimeconfig.dev.json
+D:\Ayush kumar ranjan\PROMAINTAIN\bin\Debug\netcoreapp2.1\ProMaintain.dll
+D:\Ayush kumar ranjan\PROMAINTAIN\bin\Debug\netcoreapp2.1\ProMaintain.pdb
+D:\Ayush kumar ranjan\PROMAINTAIN\bin\Debug\netcoreapp2.1\ProMaintain.Views.dll
+D:\Ayush kumar ranjan\PROMAINTAIN\bin\Debug\netcoreapp2.1\ProMaintain.Views.pdb
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.csprojAssemblyReference.cache
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.csproj.CoreCompileInputs.cache
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.RazorAssemblyInfo.cache
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.RazorAssemblyInfo.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.AssemblyInfoInputs.cache
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.AssemblyInfo.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.TagHelpers.input.cache
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.TagHelpers.output.cache
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.RazorCoreGenerate.cache
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Account\AccessDenied.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Account\Login.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\ActionItems\Details.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\ActionItems\Index.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Alerts\Index.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Assets\Details.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Assets\Form.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Assets\Index.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Dashboard\Admin.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Dashboard\Technician.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Dashboard\Viewer.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\History\Index.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Maintenance\Create.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Maintenance\Index.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Preferences\Index.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Reports\Index.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Shared\Error.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Shared\Error404.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Shared\Error500.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_DashboardBars.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_EmptyState.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_KpiCard.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_Layout.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_Sidebar.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_TaskTable.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_TopNav.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\TeamAccess\Index.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\_ViewImports.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\Razor\Views\_ViewStart.g.cshtml.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.RazorTargetAssemblyInfo.cache
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.RazorTargetAssemblyInfo.cs
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.Views.pdb
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.dll
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.pdb
+D:\Ayush kumar ranjan\PROMAINTAIN\obj\Debug\netcoreapp2.1\ProMaintain.csproj.CopyComplete
+C:\Users\P881\AppData\Local\Temp\promaintain-build-check\ProMaintain.deps.json
+C:\Users\P881\AppData\Local\Temp\promaintain-build-check\ProMaintain.runtimeconfig.json
+C:\Users\P881\AppData\Local\Temp\promaintain-build-check\ProMaintain.runtimeconfig.dev.json
+C:\Users\P881\AppData\Local\Temp\promaintain-build-check\ProMaintain.dll
+C:\Users\P881\AppData\Local\Temp\promaintain-build-check\ProMaintain.pdb
+C:\Users\P881\AppData\Local\Temp\promaintain-build-check\ProMaintain.Views.dll
+C:\Users\P881\AppData\Local\Temp\promaintain-build-check\ProMaintain.Views.pdb

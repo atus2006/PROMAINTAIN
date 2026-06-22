@@ -1,0 +1,10 @@
+@model Tuple<string, string, string>
+<section class="empty-state">
+    <div class="empty-illustration">PM</div>
+    <h3>@Model.Item1</h3>
+    <p>@Model.Item2</p>
+    @if (!string.IsNullOrWhiteSpace(Model.Item3))
+    {
+        <a class="button" href="@Model.Item3">Create New</a>
+    }
+</section>

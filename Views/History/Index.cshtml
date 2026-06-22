@@ -1,0 +1,29 @@
+@model IEnumerable<MaintenanceTask>
+
+<header class="page-title">
+    <div>
+        <h2>Maintenance Audit Trail</h2>
+        <p>Searchable activity grouping for completed maintenance and technician work history.</p>
+    </div>
+</header>
+
+<form class="filter-bar">
+    <input placeholder="Search asset, technician, remarks" />
+    <select><option>All Departments</option><option>IT</option><option>Facilities</option></select>
+    <select><option>All Activity</option><option>Completed</option><option>Overdue</option></select>
+    <button type="button">Filter</button>
+</form>
+
+<section class="timeline">
+    @foreach (var task in Model)
+    {
+        <article class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div>
+                <strong>@task.Asset.Name</strong>
+                <p>@task.Technician.Name completed @task.MaintenanceSchedule.MaintenanceType on @(task.CompletedAt.HasValue ? task.CompletedAt.Value.ToString("dd MMM yyyy") : task.DueDate.ToString("dd MMM yyyy"))</p>
+                <small>@task.Remarks</small>
+            </div>
+        </article>
+    }
+</section>

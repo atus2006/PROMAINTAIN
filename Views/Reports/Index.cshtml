@@ -1,0 +1,36 @@
+<header class="page-title">
+    <div>
+        <h2>Executive Reporting Center</h2>
+        <p>Commercial reporting surface for maintenance performance, overdue risk, and asset history.</p>
+    </div>
+</header>
+
+<section class="cards">
+    <article class="metric-card"><span>Maintenance Compliance</span><strong>96%</strong><small class="trend-up">+4% trend</small></article>
+    <article class="metric-card"><span>Average Resolution</span><strong>18h</strong><small class="trend-up">Healthy</small></article>
+    <article class="metric-card"><span>Overdue Exposure</span><strong>Low</strong><small class="trend-neutral">Monitored</small></article>
+    <article class="metric-card"><span>Export Ready</span><strong>3</strong><small class="trend-up">Reports</small></article>
+</section>
+
+<section class="grid-three" style="margin-top:18px">
+    <article class="glass-card">
+        <h3>Monthly Maintenance Report</h3>
+        <p>Completed work, due work, performance trend, and monthly operations summary.</p>
+        <a class="button" asp-action="Csv" asp-route-type="monthly-maintenance">Export Excel</a>
+    </article>
+    <article class="glass-card">
+        <h3>Asset-Wise History</h3>
+        <p>Read-only maintenance trail grouped by asset and assigned technician.</p>
+        <a class="button" asp-action="Csv" asp-route-type="asset-history">Export Excel</a>
+    </article>
+    <article class="glass-card">
+        <h3>Overdue Maintenance</h3>
+        <p>Risk-focused overdue tasks with asset, department, technician, and due date.</p>
+        <a class="button" asp-action="Csv" asp-route-type="overdue">Export PDF</a>
+    </article>
+</section>
+
+<section class="dashboard-grid">
+    <div class="panel"><h3>Monthly Completion Trend</h3><div class="bar-row"><span>April</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><b>72</b></div><div class="bar-row"><span>May</span><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div><b>86</b></div><div class="bar-row"><span>June</span><div class="bar-track"><div class="bar-fill" style="width:96%"></div></div><b>96</b></div></div>
+    <div class="panel"><h3>Analytics Widgets</h3><div class="skeleton"></div><br /><div class="skeleton"></div></div>
+</section>

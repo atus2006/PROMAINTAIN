@@ -1,0 +1,54 @@
+@model IEnumerable<MaintenanceTask>
+
+<header class="page-title">
+    <div>
+        <h2>@(User.IsInRole("Technician") ? "My Maintenance Tasks" : "Task Operations")</h2>
+        <p>Track assigned work across list, kanban, and timeline views.</p>
+    </div>
+</header>
+
+<div class="tab-strip">
+    <button class="active" type="button" data-tab-group="tasks" data-tab-target="list">List View</button>
+    <button type="button" data-tab-group="tasks" data-tab-target="kanban">Kanban View</button>
+    <button type="button" data-tab-group="tasks" data-tab-target="timeline">Timeline View</button>
+</div>
+
+<section data-tab-group="tasks" data-tab-panel="list">
+    @await Html.PartialAsync("_TaskTable", Model)
+</section>
+
+<section data-tab-group="tasks" data-tab-panel="kanban" style="display:none">
+    <div class="kanban-board">
+        @foreach (MaintenanceTaskStatus status in Enum.GetValues(typeof(MaintenanceTaskStatus)))
+        {
+            if (status == MaintenanceTaskStatus.Skipped) { continue; }
+            <div class="kanban-column">
+                <h3>@status</h3>
+                @foreach (var task in Model.Where(item => item.Status == status))
+                {
+                    <article class="task-card">
+                        <strong>@task.Asset.Name</strong>
+                        <p>@task.Technician.Name · @task.DueDate.ToString("dd MMM yyyy")</p>
+                        <a asp-action="Details" asp-route-id="@task.Id">Open Checklist</a>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<section data-tab-group="tasks" data-tab-panel="timeline" class="panel" style="display:none">
+    <h3>Schedule Timeline</h3>
+    <div class="timeline">
+        @foreach (var task in Model.OrderBy(item => item.DueDate))
+        {
+            <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div>
+                    <strong>@task.Asset.Name</strong>
+                    <p>@task.Status · @task.Technician.Name · Due @task.DueDate.ToString("dd MMM yyyy")</p>
+                </div>
+            </div>
+        }
+    </div>
+</section>

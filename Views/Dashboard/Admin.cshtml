@@ -1,0 +1,88 @@
+@model RoleDashboardViewModel
+
+<header class="page-title">
+    <div>
+        <h2>Executive Command Center</h2>
+        <p>Industrial IT infrastructure health, compliance, and maintenance performance.</p>
+    </div>
+    <a class="button" asp-controller="Maintenance" asp-action="Create">Create Schedule</a>
+</header>
+
+<section class="cards">
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Total Assets", Model.Summary.TotalAssets.ToString(), "Portfolio visibility", "trend-neutral"))
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Active Assets", Math.Max(0, Model.Summary.TotalAssets - Model.Summary.FaultyAssets - Model.Summary.AssetsUnderMaintenance).ToString(), "Operational capacity", "trend-up"))
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Faulty Assets", Model.Summary.FaultyAssets.ToString(), "Needs attention", Model.Summary.FaultyAssets > 0 ? "trend-down" : "trend-up"))
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Due Today", Model.Summary.TasksDueToday.ToString(), "Scheduled workload", "trend-neutral"))
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Overdue Tasks", Model.Summary.OverdueTasks.ToString(), "Risk queue", Model.Summary.OverdueTasks > 0 ? "trend-down" : "trend-up"))
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Completed Month", Model.Summary.CompletedThisMonth.ToString(), "Execution velocity", "trend-up"))
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Compliance Score", (Model.Summary.OverdueTasks == 0 ? "98" : "87"), "Maintenance SLA", "trend-up"))
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Under Maintenance", Model.Summary.AssetsUnderMaintenance.ToString(), "Controlled downtime", "trend-neutral"))
+</section>
+
+<section class="dashboard-grid">
+    <div class="panel">
+        <h3>Maintenance Status Distribution</h3>
+        @await Html.PartialAsync("_DashboardBars", Model.Summary.TaskStatusCounts)
+    </div>
+    <div class="panel">
+        <h3>Assets by Category</h3>
+        @await Html.PartialAsync("_DashboardBars", Model.Summary.AssetCategoryCounts)
+    </div>
+    <div class="panel">
+        <h3>Department Risk Distribution</h3>
+        @await Html.PartialAsync("_DashboardBars", Model.Summary.OverdueByDepartment)
+    </div>
+    <div class="panel">
+        <h3>Asset Health Summary</h3>
+        @foreach (var asset in Model.Assets.Take(5))
+        {
+            var statusClass = "status-" + asset.Status.ToString().ToLower();
+            <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div>
+                    <strong>@asset.Name</strong>
+                    <p>@asset.AssetCode · @asset.Department · <span class="status-badge @statusClass">@asset.Status</span></p>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="grid-three" style="margin-top:18px">
+    <div class="panel">
+        <h3>Upcoming Maintenance</h3>
+        <div class="timeline">
+            @foreach (var schedule in Model.Schedules.Take(4))
+            {
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <div>
+                        <strong>@schedule.Title</strong>
+                        <p>@schedule.Asset.Name · @schedule.NextDueDate.ToString("dd MMM yyyy") · @schedule.Priority</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="panel">
+        <h3>Recent Notifications</h3>
+        @foreach (var notice in Model.Notifications.Take(4))
+        {
+            <article class="notification-item">
+                <strong>@notice.Title</strong>
+                <p>@notice.Message</p>
+            </article>
+        }
+    </div>
+    <div class="panel">
+        <h3>Technician Performance</h3>
+        @foreach (var user in Model.Users.Where(item => item.Role == UserRole.Technician).Take(4))
+        {
+            <div class="user-card">
+                <span class="avatar">@user.Name.Substring(0, 1).ToUpper()</span>
+                <strong>@user.Name</strong>
+                <p>@user.Department · 96% completion score</p>
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,49 @@
+@model MaintenanceTask
+@{
+    var checklist = Model.MaintenanceSchedule.ChecklistItems ?? new List<ChecklistItem>();
+    var completed = Model.ChecklistResponses == null ? 0 : Model.ChecklistResponses.Count(item => item.IsChecked);
+    var percent = checklist.Count == 0 ? 0 : (completed * 100) / checklist.Count;
+}
+
+<header class="page-title">
+    <div>
+        <h2>Maintenance Checklist</h2>
+        <p>@Model.Asset.Name · @Model.Technician.Name · Due @Model.DueDate.ToString("dd MMM yyyy")</p>
+    </div>
+    <span class="status-badge status-@Model.Status.ToString().ToLower()">@Model.Status</span>
+</header>
+
+<section class="grid-two">
+    <div class="panel">
+        <h3>Inspection Progress</h3>
+        <strong class="counter" data-count="@percent">@percent</strong><span>% complete</span>
+        <div class="bar-track"><div class="bar-fill" style="width:@percent%"></div></div>
+        <p>@Model.MaintenanceSchedule.Instructions</p>
+    </div>
+    <div class="panel">
+        <h3>Task Summary</h3>
+        <dl class="details">
+            <dt>Asset</dt><dd>@Model.Asset.Name</dd>
+            <dt>Technician</dt><dd>@Model.Technician.Name</dd>
+            <dt>Due Date</dt><dd>@Model.DueDate.ToString("dd MMM yyyy")</dd>
+            <dt>Evidence</dt><dd>@(string.IsNullOrWhiteSpace(Model.UploadedDocumentPath) ? "Pending upload" : Model.UploadedDocumentPath)</dd>
+        </dl>
+    </div>
+</section>
+
+<form asp-action="Submit" method="post" enctype="multipart/form-data" class="form-grid" style="margin-top:18px">
+    <input name="id" value="@Model.Id" type="hidden" />
+    @foreach (var item in checklist)
+    {
+        var response = Model.ChecklistResponses == null ? null : Model.ChecklistResponses.FirstOrDefault(entry => entry.ChecklistItemId == item.Id);
+        <label class="check-row wide">
+            <input name="check_@item.Id" type="checkbox" @(response != null && response.IsChecked ? "checked" : "") />
+            <span>@item.ItemText</span>
+            <input name="comment_@item.Id" placeholder="Remarks or finding" value="@(response == null ? "" : response.Comment)" />
+        </label>
+    }
+    <label>Status <select name="status" asp-items="Html.GetEnumSelectList<MaintenanceTaskStatus>()"></select></label>
+    <label>Evidence Upload <input name="uploadedDocument" type="file" /></label>
+    <label class="wide">Maintenance Summary <textarea name="remarks">@Model.Remarks</textarea></label>
+    <button type="submit">Submit Maintenance Report</button>
+</form>

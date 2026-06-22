@@ -1,0 +1,6 @@
+@model Tuple<string, string, string, string>
+<article class="metric-card">
+    <span>@Model.Item1</span>
+    <strong class="counter" data-count="@Model.Item2">@Model.Item2</strong>
+    <small class="@Model.Item4">@Model.Item3</small>
+</article>

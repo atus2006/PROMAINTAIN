@@ -1,0 +1,46 @@
+@{
+    var controller = Convert.ToString(ViewContext.RouteData.Values["controller"]);
+    var action     = Convert.ToString(ViewContext.RouteData.Values["action"]);
+    var role       = User.FindFirst(ClaimTypes.Role) == null ? "Viewer" : User.FindFirst(ClaimTypes.Role).Value;
+}
+
+<header class="top-nav">
+    <!-- Page identity -->
+    <div>
+        <div class="breadcrumb-line">
+            <a asp-controller="Dashboard" asp-action="Index">PROMAINTAIN</a>
+            <span>/</span>
+            <span>@controller</span>
+            <span>/</span>
+            <span>@action</span>
+        </div>
+        <strong>@controller</strong>
+    </div>
+
+    <!-- Global search -->
+    <form class="global-search" asp-controller="Assets" asp-action="Index" method="get">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;color:var(--pm-emerald)">
+            <circle cx="5.5" cy="5.5" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9 9L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input name="query" placeholder="Search assets, tasks, users…" style="background:transparent;border:0;outline:none;font:500 13px/1 var(--pm-font-body,'Inter');color:var(--pm-text);width:100%;" />
+    </form>
+
+    <!-- Actions -->
+    <div class="nav-actions">
+        <a class="quick-action" asp-controller="Alerts" asp-action="Index">
+            🔔 Notifications
+        </a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="quick-action" asp-controller="Maintenance" asp-action="Create">
+                ＋ New Schedule
+            </a>
+        }
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">◑</button>
+        <div class="user-menu">
+            <span class="role-badge role-@role.ToLower()">@role</span>
+            <a asp-controller="Account" asp-action="Logout" style="font:600 13px/1 var(--pm-font-body);padding:8px 14px;border-radius:999px;border:1px solid var(--pm-border);background:rgba(255,255,255,.82);color:var(--pm-jade);box-shadow:var(--pm-shadow-sm);transition:transform .15s,box-shadow .15s;">Logout</a>
+        </div>
+    </div>
+</header>

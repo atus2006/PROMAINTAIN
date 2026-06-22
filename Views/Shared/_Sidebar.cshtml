@@ -1,0 +1,62 @@
+@inject INavigationService NavigationService
+@{
+    var role = User.FindFirst(ClaimTypes.Role) == null ? "Viewer" : User.FindFirst(ClaimTypes.Role).Value;
+    var currentController = Convert.ToString(ViewContext.RouteData.Values["controller"]);
+    var items = NavigationService.GetItems(User);
+}
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- Brand Block -->
+    <div class="brand-block">
+        <a class="brand-mark" asp-controller="Dashboard" asp-action="Index">
+            <span class="brand-logo">PM</span>
+            <span>
+                <strong>PROMAINTAIN</strong>
+                <small>Enterprise Maintenance Cloud</small>
+            </span>
+        </a>
+        <button class="icon-button sidebar-toggle" type="button" data-sidebar-toggle aria-label="Collapse sidebar">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect y="2" width="16" height="2" rx="1" fill="currentColor"/>
+                <rect y="7" width="12" height="2" rx="1" fill="currentColor"/>
+                <rect y="12" width="16" height="2" rx="1" fill="currentColor"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+        <div class="avatar">@User.Identity.Name.Substring(0, 1).ToUpper()</div>
+        <div>
+            <strong>@User.Identity.Name</strong>
+            <span class="role-badge role-@role.ToLower()" style="margin-top:4px;">@role</span>
+        </div>
+    </div>
+
+    <!-- Nav Links -->
+    <nav class="side-nav">
+        @foreach (var item in items)
+        {
+            var active = item.Controller == currentController ? "active" : "";
+            <a class="@active" asp-controller="@item.Controller" asp-action="@item.Action" title="@item.Description">
+                <span class="nav-icon">@item.Icon</span>
+                <span class="nav-text">@item.Label</span>
+            </a>
+        }
+    </nav>
+
+    <!-- Quick Shortcuts -->
+    <div class="quick-shortcuts">
+        <span>Quick Access</span>
+        <div>
+            <a asp-controller="Alerts" asp-action="Index" style="font:600 13px/1.4 var(--pm-font-body);color:var(--pm-muted);display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;transition:background .14s,color .14s;">
+                🔔 <span class="nav-text">Alerts</span>
+            </a>
+            <a asp-controller="Preferences" asp-action="Index" style="font:600 13px/1.4 var(--pm-font-body);color:var(--pm-muted);display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;transition:background .14s,color .14s;">
+                ⚙️ <span class="nav-text">Preferences</span>
+            </a>
+        </div>
+    </div>
+
+</aside>

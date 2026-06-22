@@ -1,0 +1,69 @@
+@model Asset
+
+<header class="page-title">
+    <div>
+        <h2>@Model.Name</h2>
+        <p>@Model.AssetCode · @Model.Category · @Model.Department / @Model.Location</p>
+    </div>
+    <span class="status-badge status-@Model.Status.ToString().ToLower()">@Model.Status</span>
+</header>
+
+<div class="tab-strip">
+    <button class="active" type="button" data-tab-group="asset" data-tab-target="overview">Overview</button>
+    <button type="button" data-tab-group="asset" data-tab-target="specs">Specifications</button>
+    <button type="button" data-tab-group="asset" data-tab-target="history">Maintenance History</button>
+    <button type="button" data-tab-group="asset" data-tab-target="warranty">Warranty</button>
+    <button type="button" data-tab-group="asset" data-tab-target="timeline">Timeline</button>
+</div>
+
+<section data-tab-group="asset" data-tab-panel="overview" class="grid-two">
+    <div class="panel">
+        <h3>Asset Overview</h3>
+        <dl class="details">
+            <dt>Asset ID</dt><dd>@Model.AssetCode</dd>
+            <dt>Category</dt><dd>@Model.Category</dd>
+            <dt>Status</dt><dd>@Model.Status</dd>
+            <dt>Department</dt><dd>@Model.Department</dd>
+            <dt>Location</dt><dd>@Model.Location</dd>
+        </dl>
+    </div>
+    <div class="panel">
+        <h3>Asset Health</h3>
+        <div class="bar-track"><div class="bar-fill" style="width:@(Model.Status == AssetStatus.Faulty ? 35 : Model.Status == AssetStatus.UnderMaintenance ? 68 : 94)%"></div></div>
+        <p>Health is calculated from status, warranty, and maintenance history.</p>
+        <div class="qr">@Model.QrCode</div>
+    </div>
+</section>
+
+<section data-tab-group="asset" data-tab-panel="specs" class="panel" style="display:none">
+    <h3>Specifications</h3>
+    <dl class="details">
+        <dt>Serial Number</dt><dd>@Model.SerialNumber</dd>
+        <dt>IP Address</dt><dd>@Model.IpAddress</dd>
+        <dt>Purchase Date</dt><dd>@Model.PurchaseDate.ToString("dd MMM yyyy")</dd>
+        <dt>Created At</dt><dd>@Model.CreatedAt.ToString("dd MMM yyyy")</dd>
+    </dl>
+</section>
+
+<section data-tab-group="asset" data-tab-panel="history" class="panel" style="display:none">
+    <h3>Maintenance History</h3>
+    @await Html.PartialAsync("_TaskTable", Model.MaintenanceTasks)
+</section>
+
+<section data-tab-group="asset" data-tab-panel="warranty" class="panel" style="display:none">
+    <h3>Warranty Details</h3>
+    <dl class="details">
+        <dt>Warranty Expiry</dt><dd>@Model.WarrantyExpiry.ToString("dd MMM yyyy")</dd>
+        <dt>Remaining Days</dt><dd>@Math.Max(0, (Model.WarrantyExpiry.Date - DateTime.Today).Days)</dd>
+        <dt>Renewal Priority</dt><dd>@((Model.WarrantyExpiry.Date - DateTime.Today).Days <= 30 ? "High" : "Normal")</dd>
+    </dl>
+</section>
+
+<section data-tab-group="asset" data-tab-panel="timeline" class="panel" style="display:none">
+    <h3>Lifecycle Timeline</h3>
+    <div class="timeline">
+        <div class="timeline-item"><span class="timeline-dot"></span><div><strong>Asset created</strong><p>@Model.CreatedAt.ToString("dd MMM yyyy")</p></div></div>
+        <div class="timeline-item"><span class="timeline-dot"></span><div><strong>Purchased</strong><p>@Model.PurchaseDate.ToString("dd MMM yyyy")</p></div></div>
+        <div class="timeline-item"><span class="timeline-dot"></span><div><strong>Warranty expiry</strong><p>@Model.WarrantyExpiry.ToString("dd MMM yyyy")</p></div></div>
+    </div>
+</section>

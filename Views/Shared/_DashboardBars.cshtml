@@ -1,0 +1,13 @@
+@model IDictionary<string, int>
+@{
+    var max = Math.Max(1, Model == null || !Model.Any() ? 1 : Model.Values.Max());
+}
+@foreach (var item in Model ?? new Dictionary<string, int>())
+{
+    var width = (item.Value * 100) / max;
+    <div class="bar-row">
+        <span>@item.Key</span>
+        <div class="bar-track"><div class="bar-fill" style="width:@width%"></div></div>
+        <b>@item.Value</b>
+    </div>
+}

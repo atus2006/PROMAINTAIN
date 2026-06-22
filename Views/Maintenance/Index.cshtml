@@ -1,0 +1,67 @@
+@model IEnumerable<MaintenanceSchedule>
+
+<header class="page-title">
+    <div>
+        <h2>Maintenance Schedules</h2>
+        <p>Plan recurring preventive maintenance with timeline, list, and assignment visibility.</p>
+    </div>
+    <a class="button" asp-action="Create">Create Schedule</a>
+</header>
+
+<div class="tab-strip">
+    <button class="active" type="button" data-tab-group="schedule" data-tab-target="list">List View</button>
+    <button type="button" data-tab-group="schedule" data-tab-target="calendar">Calendar View</button>
+    <button type="button" data-tab-group="schedule" data-tab-target="timeline">Timeline</button>
+</div>
+
+<section data-tab-group="schedule" data-tab-panel="list">
+    <table>
+        <thead>
+            <tr>
+                <th>Asset</th>
+                <th>Type</th>
+                <th>Frequency</th>
+                <th>Technician</th>
+                <th>Next Due</th>
+                <th>Priority</th>
+                <th>Instructions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var schedule in Model)
+        {
+            <tr>
+                <td><strong>@schedule.Asset.Name</strong></td>
+                <td>@schedule.MaintenanceType</td>
+                <td>@schedule.Frequency</td>
+                <td><span class="avatar">@schedule.Technician.Name.Substring(0, 1).ToUpper()</span> @schedule.Technician.Name</td>
+                <td>@schedule.NextDueDate.ToString("dd MMM yyyy")</td>
+                <td><span class="status-badge status-@schedule.Priority.ToString().ToLower()">@schedule.Priority</span></td>
+                <td>@schedule.Instructions</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
+
+<section data-tab-group="schedule" data-tab-panel="calendar" class="grid-three" style="display:none">
+    @foreach (var schedule in Model)
+    {
+        <article class="glass-card">
+            <span class="status-badge status-@schedule.Priority.ToString().ToLower()">@schedule.Priority</span>
+            <h3>@schedule.NextDueDate.ToString("dd")</h3>
+            <strong>@schedule.NextDueDate.ToString("MMM yyyy")</strong>
+            <p>@schedule.Asset.Name · @schedule.MaintenanceType</p>
+        </article>
+    }
+</section>
+
+<section data-tab-group="schedule" data-tab-panel="timeline" class="panel" style="display:none">
+    <h3>Schedule Timeline</h3>
+    <div class="timeline">
+        @foreach (var schedule in Model.OrderBy(item => item.NextDueDate))
+        {
+            <div class="timeline-item"><span class="timeline-dot"></span><div><strong>@schedule.Title</strong><p>@schedule.Asset.Name · @schedule.Technician.Name · @schedule.NextDueDate.ToString("dd MMM yyyy")</p></div></div>
+        }
+    </div>
+</section>

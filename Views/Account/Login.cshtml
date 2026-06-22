@@ -1,0 +1,314 @@
+@{
+    Layout = "_Layout";
+}
+
+<div class="login-wrap">
+
+    <!-- Left panel — brand hero -->
+    <aside class="login-hero">
+        <div class="login-hero__inner">
+            <div class="login-hero__logo">
+                <span class="brand-logo">PM</span>
+                <div>
+                    <strong>PROMAINTAIN</strong>
+                    <small>Enterprise Maintenance Cloud</small>
+                </div>
+            </div>
+
+            <h1 class="login-hero__headline">Smarter maintenance,<br>zero downtime.</h1>
+            <p class="login-hero__sub">Role-based access across your entire asset portfolio — from the shop floor to the C-suite.</p>
+
+            <ul class="login-hero__features">
+                <li><span class="lh-dot"></span>Real-time asset health monitoring</li>
+                <li><span class="lh-dot"></span>Automated scheduling &amp; alerts</li>
+                <li><span class="lh-dot"></span>ISO 27001 &amp; SOC 2 Type II certified</li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Right panel — sign-in form -->
+    <section class="login-form-panel">
+        <div class="login-form-card">
+
+            <div class="lfc-header">
+                <h2>Sign in to your account</h2>
+                <p>Enter your credentials to continue</p>
+            </div>
+
+            <form asp-action="Login" method="post" class="lfc-form">
+                <div asp-validation-summary="All" class="validation lfc-validation"></div>
+
+                <div class="lfc-field">
+                    <label for="lf-email">Email address</label>
+                    <input id="lf-email" name="email" type="email" value="admin@promaintain.local" placeholder="you@company.com" autocomplete="username" />
+                </div>
+
+                <div class="lfc-field">
+                    <label for="lf-password">Password</label>
+                    <input id="lf-password" name="password" type="password" value="Password@123" placeholder="••••••••" autocomplete="current-password" />
+                </div>
+
+                <button type="submit" class="lfc-submit">Sign In →</button>
+            </form>
+
+            <div class="lfc-roles">
+                <span class="lfc-roles__label">Access levels</span>
+                <div class="lfc-roles__pills">
+                    <span class="role-badge role-admin">Admin</span>
+                    <span class="role-badge role-technician">Technician</span>
+                    <span class="role-badge role-viewer">Viewer</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<style>
+/* ── Login layout ── */
+.login-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ── Hero (left) ── */
+.login-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 60px 52px;
+    background:
+        radial-gradient(ellipse 80% 60% at 10% 20%, rgba(16,185,129,.28), transparent 55%),
+        radial-gradient(ellipse 60% 50% at 90% 80%, rgba(5,150,105,.20), transparent 55%),
+        linear-gradient(155deg, #012b1e 0%, #031a10 55%, #04141e 100%);
+    overflow: hidden;
+}
+
+/* Subtle animated grid */
+.login-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(16,185,129,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16,185,129,.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: gridScroll 18s linear infinite;
+    pointer-events: none;
+}
+
+.login-hero__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 400px;
+}
+
+.login-hero__logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 48px;
+}
+
+.login-hero__logo .brand-logo {
+    width: 52px;
+    height: 52px;
+    font-size: 18px;
+    border-radius: 16px;
+    flex-shrink: 0;
+}
+
+.login-hero__logo strong {
+    display: block;
+    font: 900 18px/1.1 var(--pm-font-display);
+    color: #e6fff4;
+    letter-spacing: -.02em;
+}
+
+.login-hero__logo small {
+    display: block;
+    font: 600 10px/1.6 var(--pm-font-body);
+    color: #6ee7b7;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.login-hero__headline {
+    margin: 0 0 16px;
+    font: 800 36px/1.15 var(--pm-font-display);
+    color: #e6fff4;
+    letter-spacing: -.03em;
+}
+
+.login-hero__sub {
+    margin: 0 0 36px;
+    font: 400 15px/1.7 var(--pm-font-body);
+    color: rgba(110,231,183,.75);
+    max-width: 340px;
+}
+
+.login-hero__features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.login-hero__features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 500 14px/1 var(--pm-font-body);
+    color: rgba(166,247,219,.85);
+}
+
+.lh-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16,185,129,.22);
+    flex-shrink: 0;
+}
+
+/* ── Form panel (right) ── */
+.login-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 40px;
+    background: #f5fdf9;
+}
+
+.login-form-card {
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    border: 1px solid rgba(6,78,59,.11);
+    border-radius: 20px;
+    padding: 40px 36px;
+    box-shadow: 0 4px 6px rgba(6,78,59,.04), 0 20px 48px rgba(6,78,59,.10);
+}
+
+.lfc-header {
+    margin-bottom: 30px;
+}
+
+.lfc-header h2 {
+    margin: 0 0 6px;
+    font: 800 24px/1.2 var(--pm-font-display);
+    color: var(--pm-forest);
+    letter-spacing: -.02em;
+}
+
+.lfc-header p {
+    margin: 0;
+    font: 400 14px/1 var(--pm-font-body);
+    color: var(--pm-muted);
+}
+
+.lfc-form {
+    display: grid;
+    gap: 18px;
+}
+
+.lfc-field {
+    display: grid;
+    gap: 7px;
+}
+
+.lfc-field label {
+    font: 600 12px/1 var(--pm-font-body);
+    color: var(--pm-jade);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.lfc-field input {
+    background: #f8fdfb;
+    border: 1px solid rgba(6,78,59,.18);
+    border-radius: 10px;
+    color: var(--pm-text);
+    padding: 12px 14px;
+    font: 500 14px/1 var(--pm-font-body);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.lfc-field input:focus {
+    border-color: var(--pm-emerald);
+    box-shadow: 0 0 0 4px rgba(16,185,129,.14);
+    background: #fff;
+}
+
+.lfc-submit {
+    margin-top: 6px;
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    font: 700 15px/1 var(--pm-font-display);
+    background: linear-gradient(160deg, #10b981, #047857);
+    box-shadow: 0 4px 0 #044030, 0 8px 24px rgba(16,185,129,.28);
+}
+
+.lfc-validation {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    color: #b91c1c;
+    font: 600 13px/1.5 var(--pm-font-body);
+}
+
+.lfc-validation:empty { display: none; }
+
+.lfc-roles {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(6,78,59,.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.lfc-roles__label {
+    font: 600 11px/1 var(--pm-font-body);
+    color: var(--pm-caption);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.lfc-roles__pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ── Responsive ── */
+@@media (max-width: 800px) {
+    .login-wrap {
+        grid-template-columns: 1fr;
+    }
+    .login-hero {
+        padding: 40px 28px;
+    }
+    .login-hero__headline {
+        font-size: 26px;
+    }
+    .login-form-panel {
+        padding: 36px 20px;
+    }
+    .login-form-card {
+        padding: 32px 24px;
+    }
+}
+</style>

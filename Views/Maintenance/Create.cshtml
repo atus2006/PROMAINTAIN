@@ -1,0 +1,27 @@
+@model MaintenanceSchedule
+
+<header class="page-title">
+    <div>
+        <h2>Create Maintenance Schedule</h2>
+        <p>Define recurrence, assignment, priority, and inspection checklist.</p>
+    </div>
+</header>
+
+<form asp-action="Create" method="post" class="form-grid">
+    <label>Asset <select asp-for="AssetId" asp-items="ViewBag.Assets"></select></label>
+    <label>Title <input asp-for="Title" /></label>
+    <label>Maintenance Type <input asp-for="MaintenanceType" /></label>
+    <label>Frequency <select asp-for="Frequency" asp-items="Html.GetEnumSelectList<MaintenanceFrequency>()"></select></label>
+    <label>Custom Interval Days <input asp-for="IntervalDays" /></label>
+    <label>Assigned Technician <select asp-for="AssignedTo" asp-items="ViewBag.Technicians"></select></label>
+    <label>Priority <select asp-for="Priority" asp-items="Html.GetEnumSelectList<Priority>()"></select></label>
+    <label>Start Date <input asp-for="StartDate" type="date" /></label>
+    <label>Next Due Date <input asp-for="NextDueDate" type="date" /></label>
+    <label class="wide">Instructions <textarea asp-for="Instructions"></textarea></label>
+    <label class="wide">Checklist Items <textarea name="checklistItems">CPU usage checked
+Disk space checked
+Backup status verified
+Security logs reviewed
+Physical condition inspected</textarea></label>
+    <button type="submit">Save Schedule</button>
+</form>

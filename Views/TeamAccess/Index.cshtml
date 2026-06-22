@@ -1,0 +1,47 @@
+@model IEnumerable<User>
+
+<header class="page-title">
+    <div>
+        <h2>Team Access</h2>
+        <p>Professional user management with role assignment and activity indicators.</p>
+    </div>
+</header>
+
+<section class="grid-three" style="margin-bottom:18px">
+    @foreach (var user in Model.Take(3))
+    {
+        <article class="user-card">
+            <span class="avatar">@user.Name.Substring(0, 1).ToUpper()</span>
+            <h3>@user.Name</h3>
+            <span class="role-badge role-@user.Role.ToString().ToLower()">@user.Role</span>
+            <p>@user.Email · @user.Department</p>
+            <small>Active now</small>
+        </article>
+    }
+</section>
+
+<form asp-action="Create" method="post" class="form-grid">
+    <label>Name <input name="Name" /></label>
+    <label>Email <input name="Email" type="email" /></label>
+    <label>Password <input name="Password" value="Password@123" /></label>
+    <label>Role <select name="Role" asp-items="Html.GetEnumSelectList<UserRole>()"></select></label>
+    <label>Department <input name="Department" /></label>
+    <button type="submit">Add User</button>
+</form>
+
+<table>
+    <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Department</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var user in Model)
+    {
+        <tr>
+            <td><span class="avatar">@user.Name.Substring(0, 1).ToUpper()</span> <strong>@user.Name</strong></td>
+            <td>@user.Email</td>
+            <td><span class="role-badge role-@user.Role.ToString().ToLower()">@user.Role</span></td>
+            <td>@user.Department</td>
+            <td><span class="status-badge status-completed">Active</span></td>
+            <td><a href="#">Edit</a> · <a href="#">Deactivate</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

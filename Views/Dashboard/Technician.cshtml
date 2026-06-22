@@ -1,0 +1,52 @@
+@model RoleDashboardViewModel
+
+<header class="page-title">
+    <div>
+        <h2>Technician Workspace</h2>
+        <p>Your assigned maintenance work, checklist progress, and alerts.</p>
+    </div>
+</header>
+
+<section class="cards">
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Assigned Tasks", Model.Tasks.Count().ToString(), "Current queue", "trend-neutral"))
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Due Today", Model.Tasks.Count(t => t.DueDate.Date == DateTime.Today).ToString(), "Today's work", "trend-neutral"))
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("In Progress", Model.Tasks.Count(t => t.Status == MaintenanceTaskStatus.InProgress).ToString(), "Active inspections", "trend-up"))
+    @await Html.PartialAsync("_KpiCard", Tuple.Create("Completed", Model.Tasks.Count(t => t.Status == MaintenanceTaskStatus.Completed).ToString(), "Closed tasks", "trend-up"))
+</section>
+
+<section class="dashboard-grid">
+    <div class="panel">
+        <h3>My Task Queue</h3>
+        @await Html.PartialAsync("_TaskTable", Model.Tasks)
+    </div>
+    <div class="panel">
+        <h3>Checklist Progress</h3>
+        @foreach (var task in Model.Tasks.Take(5))
+        {
+            <div class="task-card">
+                <strong>@task.Asset.Name</strong>
+                <p>@task.DueDate.ToString("dd MMM yyyy") · @task.Status</p>
+                <div class="bar-track"><div class="bar-fill" style="width:@(task.Status == MaintenanceTaskStatus.Completed ? 100 : 45)%"></div></div>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="grid-two" style="margin-top:18px">
+    <div class="panel">
+        <h3>Recent Activity</h3>
+        <div class="timeline">
+            @foreach (var task in Model.Tasks.Take(4))
+            {
+                <div class="timeline-item"><span class="timeline-dot"></span><div><strong>@task.Asset.Name</strong><p>@task.Status · @task.DueDate.ToString("dd MMM yyyy")</p></div></div>
+            }
+        </div>
+    </div>
+    <div class="panel">
+        <h3>Notifications</h3>
+        @foreach (var notice in Model.Notifications.Take(4))
+        {
+            <article class="notification-item"><strong>@notice.Title</strong><p>@notice.Message</p></article>
+        }
+    </div>
+</section>
